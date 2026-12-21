@@ -4,8 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "concurrently 'npm run dev --prefix client' 'npm run dev --prefix server'"
+    "test": "npm run test --prefix server && npm run test --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "check": "npm run test && npm run build",
+    "dev": "concurrently 'npm run dev --prefix client' 'npm run dev --prefix server'",
+    "db:up": "sudo docker compose up postgres-dev",
+    "db:up:test": "sudo docker compose up postgres-test",
+    "compose": "sudo docker compose up --build"
   },
   "repository": {
     "type": "git",
