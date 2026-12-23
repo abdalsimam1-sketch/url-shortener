@@ -16,9 +16,10 @@ export const app = express();
 
 const spec = YAML.parse(readFileSync("openapi.yaml", "utf8"));
 app.use(express.json());
-app.use(cors());
+app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(helmet());
 app.use(morgan("dev"));
+
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
