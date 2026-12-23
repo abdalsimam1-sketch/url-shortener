@@ -64,3 +64,15 @@ export const loginService = async (loginBody: SignupLoginType) => {
     refreshToken,
   };
 };
+
+export const logoutService = async (refreshToken: string) => {
+  if (!refreshToken) {
+    return;
+  }
+  const refreshTokenHash = hashCryptoToken(refreshToken);
+  await prisma.session.deleteMany({
+    where: {
+      refreshTokenHash,
+    },
+  });
+};

@@ -48,3 +48,17 @@ export const login = async (req: Request, res: Response) => {
     data: { user },
   });
 };
+
+export const logout = async (req: Request, res: Response) => {
+  const { refreshToken } = req.cookies;
+  await authService.logoutService(refreshToken);
+
+  res.clearCookie("accessToken", cookieOptions);
+  res.clearCookie("refreshToken", cookieOptions);
+
+  res.status(200).json({
+    success: true,
+    message: "Logout successful",
+    data: {},
+  });
+};
