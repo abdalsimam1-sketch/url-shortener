@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
-import { signupSchema } from "./auth.validation.js";
+import { loginSchema, signupSchema } from "./auth.validation.js";
 import { BadRequest } from "../../errors/errors.js";
 import * as authService from "../auth/auth.service.js";
+import { cookieOptions } from "../../lib/cookieOptions.js";
 
 export const signup = async (req: Request, res: Response) => {
   const { data, success, error } = signupSchema.safeParse(req.body);
@@ -19,5 +20,31 @@ export const signup = async (req: Request, res: Response) => {
     data: {
       user,
     },
+  });
+};
+
+export const login = async (req: Request, res: Response) => {
+  const { data, error, success } = loginSchema.safeParse(req.body);
+  if (!success) {
+    throw new BadRequest(error.issues[0]?.message);
+  }
+
+  const { user, accessToken, refreshToken } =
+    await authService.loginService(data);
+
+  res.cookie("accessToken", accessToken, {
+    ...cookieOptions,
+    maxAge: 15 * 60 * 1000,
+  });
+
+  res.cookie("refreshToken", refreshToken, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: "Login successful",
+    data: { user },
   });
 };

@@ -1,4 +1,4 @@
-export type SignupType = {
+export type SignupLoginType = {
   email: string;
   password: string;
 };

@@ -1,7 +1,7 @@
-openapi: 3.0.3 # format version
+openapi: 3.0.3
 info:
   title: URL Shortener API
-  version: 1.0.0 # your API's version
+  version: 1.0.0
 paths:
   /api/v1/auth/signup:
     post:
@@ -15,11 +15,43 @@ paths:
               type: object
               required: [email, password, confirmPassword]
               properties:
-                email: { type: string, format: email }
-                password: { type: string, minLength: 8, example: "Signup123$#" }
+                email:
+                  { type: string, format: email, example: "user@example.com" }
+                password:
+                  { type: string, minLength: 8, example: "UserPassword123$#" }
                 confirmPassword:
-                  { type: string, minLength: 8, example: "Signup123$#" }
-    responses:
-      "201": { description: Account created }
-      "400": { description: Invalid credentials }
-      "409": { description: Invalid credentials }
+                  { type: string, minLength: 8, example: "UserPassword123$#" }
+      responses:
+        "201":
+          description: Account created
+        "400":
+          description: Invalid credentials
+        "409":
+          description: Invalid credentials
+        "500":
+          description: Internal server error
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login to your account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  { type: string, format: email, example: "user@example.com" }
+                password: { type: string, example: "UserPassword123$#" }
+      responses:
+        "200":
+          description: Login successful
+        "400":
+          description: Invalid credentials
+        "401":
+          description: Invalid credentials
+        "500":
+          description: Internal server error

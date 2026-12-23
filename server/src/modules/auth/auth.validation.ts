@@ -15,3 +15,8 @@ export const signupSchema = z
     message: "Password do not maych",
     path: ["confirmPassword"],
   });
+
+export const loginSchema = z.object({
+  email: z.string().email().trim().toLowerCase(),
+  password: z.string(),
+});
