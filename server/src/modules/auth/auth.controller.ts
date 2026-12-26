@@ -83,3 +83,15 @@ export const refresh = async (req: Request, res: Response) => {
     data: {},
   });
 };
+
+export const getMe = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const user = await authService.getMeService(userId);
+  res.status(200).json({
+    success: true,
+    message: "User found",
+    data: {
+      user,
+    },
+  });
+};

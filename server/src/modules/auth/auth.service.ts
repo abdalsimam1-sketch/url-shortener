@@ -129,3 +129,20 @@ export const refreshService = async (refreshToken: string) => {
 
   return { newAccessToken, newRefreshToken };
 };
+
+export const getMeService = async (userId: string) => {
+  const user = await prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+    select: {
+      id: true,
+      email: true,
+      provider: true,
+    },
+  });
+  if (!user) {
+    throw new Unauthorized("Invalid or expired tokens");
+  }
+  return user;
+};
