@@ -62,3 +62,24 @@ export const logout = async (req: Request, res: Response) => {
     data: {},
   });
 };
+
+export const refresh = async (req: Request, res: Response) => {
+  const { refreshToken } = req.cookies;
+  const { newRefreshToken, newAccessToken } =
+    await authService.refreshService(refreshToken);
+
+  res.cookie("accessToken", newAccessToken, {
+    ...cookieOptions,
+    maxAge: 15 * 60 * 1000,
+  });
+  res.cookie("refreshToken", newRefreshToken, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "New tokens issued",
+    data: {},
+  });
+};
