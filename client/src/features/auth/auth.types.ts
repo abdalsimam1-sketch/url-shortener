@@ -9,3 +9,8 @@ export type UserType = {
   email: string;
   provider: string;
 };
+
+export type LoginFormType = {
+  email: string;
+  password: string;
+};
