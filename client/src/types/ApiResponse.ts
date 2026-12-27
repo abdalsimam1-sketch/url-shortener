@@ -1,5 +1,5 @@
 export type ApiResponseType<T = unknown> = {
-  success: Boolean;
+  success: boolean;
   message: string;
   data: T;
 };
