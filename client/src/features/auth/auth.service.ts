@@ -17,3 +17,9 @@ export const login = async (loginForm: LoginFormType) => {
   );
   return response.data;
 };
+
+export const getMe = async () => {
+  const response =
+    await api.get<ApiResponseType<{ user: UserType }>>("/auth/me");
+  return response.data;
+};
