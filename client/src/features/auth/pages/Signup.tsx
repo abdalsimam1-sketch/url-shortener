@@ -4,8 +4,10 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import type { SignupFormType } from "../auth.types";
 import { useSignup } from "../hooks/useSignup";
+import { useNavigate } from "react-router-dom";
 
 export const Signup = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -15,7 +17,13 @@ export const Signup = () => {
   const { signupMutation } = useSignup();
 
   const onSubmit = (signupForm: SignupFormType) => {
-    signupMutation.mutate(signupForm);
+    signupMutation.mutate(signupForm, {
+      onSuccess: () => {
+        setTimeout(() => {
+          navigate("/login");
+        }, 1500);
+      },
+    });
   };
 
   return (
