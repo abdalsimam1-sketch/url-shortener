@@ -23,3 +23,8 @@ export const getMe = async () => {
     await api.get<ApiResponseType<{ user: UserType }>>("/auth/me");
   return response.data;
 };
+
+export const logout = async () => {
+  const response = await api.post("/auth/logout");
+  return response.data;
+};
