@@ -8,11 +8,13 @@ const loginRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   skipSuccessfulRequests: true,
+  skip: () => process.env.NODE_ENV === "test",
 });
 
 const signupRateLimit = rateLimit({
   windowMs: 1 * 60 * 60 * 1000,
   limit: 5,
+  skip: () => process.env.NODE_ENV === "test",
 });
 
 authRouter.post("/signup", signupRateLimit, authController.signup);
