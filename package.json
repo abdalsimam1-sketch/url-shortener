@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "npm run test:run --prefix server && npm run test:run --prefix client",
+    "test:e2e": "playwright test",
     "build": "npm run build --prefix server && npm run build --prefix client",
     "check": "npm run test && npm run build",
     "dev": "concurrently 'npm run dev --prefix client' 'npm run dev --prefix server'",
@@ -25,6 +26,9 @@
   },
   "homepage": "https://github.com/abdalsimam1-sketch/url-shortener#readme",
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
   }
 }
