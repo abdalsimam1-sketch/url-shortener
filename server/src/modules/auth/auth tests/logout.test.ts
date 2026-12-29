@@ -102,7 +102,5 @@ describe("POST /api/v1/auth/logout", async () => {
     expect(loginRes1.status).toBe(200);
     expect(sessionCountBeforeLogout).toBe(2);
     expect(sessionCountAfterLogout).toBe(1);
-
-    console.log(sessionCountBeforeLogout);
   });
 });
