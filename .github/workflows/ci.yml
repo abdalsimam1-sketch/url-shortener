@@ -1,0 +1,67 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      PORT: 5000
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/url_shortener_test
+      ACCESS_SECRET: ci-test-access-secret
+      REFRESH_SECRET: ci-test-refresh-secret
+      CLIENT_URL: http://localhost:5173
+      VITE_API_URL: http://localhost:5000/api/v1
+
+    services:
+      postgres-test:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: url_shortener_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install client dependencies
+        run: npm ci
+        working-directory: client
+
+      - name: Install server dependencies
+        run: npm ci
+        working-directory: server
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Generate prisma client
+        run: npm run generate
+        working-directory: server
+
+      - name: Apply prisma migrations
+        run: npm run db:deploy
+        working-directory: server
+
+      - name: Run test and build
+        run: npm run check
+
+      - name: Run E2E test
+        run: npm run test:e2e
