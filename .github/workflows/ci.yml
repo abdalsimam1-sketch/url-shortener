@@ -52,6 +52,10 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
+      - name: Create empty env file
+        run: touch .env.test
+        working-directory: server
+
       - name: Generate prisma client
         run: npm run generate
         working-directory: server
