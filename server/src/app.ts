@@ -12,6 +12,7 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { urlRouter } from "./modules/urls/url.routes.js";
 
 export const app = express();
 
@@ -42,6 +43,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/url", urlRouter);
 
 app.all("*splat", notFound);
 app.use(errorHandler);

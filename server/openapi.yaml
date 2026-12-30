@@ -5,7 +5,7 @@ info:
 paths:
   /api/v1/auth/signup:
     post:
-      tags: [Auth]
+      tags: [AUTH]
       summary: Create an account
       requestBody:
         required: true
@@ -33,7 +33,7 @@ paths:
 
   /api/v1/auth/login:
     post:
-      tags: [Auth]
+      tags: [AUTH]
       summary: Login to your account
       requestBody:
         required: true
@@ -58,7 +58,7 @@ paths:
 
   /api/v1/auth/logout:
     post:
-      tags: [Auth]
+      tags: [AUTH]
       summary: Logout of a session
       responses:
         "200":
@@ -68,7 +68,7 @@ paths:
 
   /api/v1/auth/refresh:
     post:
-      tags: [Auth]
+      tags: [AUTH]
       summary: Issue new access and refresh tokens
       responses:
         "200":
@@ -80,8 +80,10 @@ paths:
 
   /api/v1/auth/me:
     get:
-      tags: [Auth]
+      tags: [AUTH]
       summary: Get current user
+      security:
+        - cookieAuth: []
       responses:
         "200":
           description: User found
@@ -89,3 +91,45 @@ paths:
           description: Internal server error
         "401":
           description: Invalid or expired tokens
+
+  /api/v1/url/shorten:
+    post:
+      tags: [URLS]
+      summary: Shorten URL
+      security:
+        - {}
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [originalUrl]
+              properties:
+                originalUrl:
+                  {
+                    type: string,
+                    format: uri,
+                    maxLength: 2048,
+                    example: "https://www.example.com/articles/2026/12/how-to-build-a-url-shortener?utm_source=newsletter&utm_medium=email&utm_campaign=year-end",
+                  }
+
+      responses:
+        "201":
+          description: Link shortened
+        "400":
+          description: Invalid URL
+        "401":
+          description: Invalid or expired tokens
+        "500":
+          description: Internal server error
+        "429":
+          description: Rate limit error
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: accessToken
