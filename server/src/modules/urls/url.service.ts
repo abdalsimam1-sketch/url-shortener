@@ -35,3 +35,29 @@ export const redirectService = async (shortCode: string) => {
 
   return url;
 };
+
+export const getUrlsService = async (
+  userId: string,
+  { page, limit }: { page: number; limit: number },
+) => {
+  const skip = (page - 1) * limit;
+
+  const urls = await prisma.url.findMany({
+    where: {
+      userId,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+    skip,
+    take: limit,
+  });
+  const count = await prisma.url.count({
+    where: {
+      userId,
+    },
+  });
+  const totalPages = Math.ceil(count / limit);
+
+  return { urls, count, totalPages };
+};

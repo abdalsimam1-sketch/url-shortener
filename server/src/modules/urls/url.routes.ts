@@ -13,5 +13,6 @@ const guestLimit = rateLimit({
 });
 
 urlRouter.post("/shorten", optionalAuth, guestLimit, urlController.shortenUrl);
+urlRouter.get("/", requireAuth, urlController.getUrls);
 
 redirectRouter.get("/:shortCode", urlController.redirect);
