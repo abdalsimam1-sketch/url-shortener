@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.ts",
   "scripts": {
-    "test": "dotenv -e .env.test -- vitest",
+    "test": "dotenv run -f .env.test -- vitest",
     "test:run": "dotenv run -f .env.test -- vitest run",
     "dev": "tsx watch src/server.ts",
     "dev:e2e": "tsx --env-file=.env.test src/server.ts",
