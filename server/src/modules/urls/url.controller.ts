@@ -18,3 +18,11 @@ export const shortenUrl = async (req: Request, res: Response) => {
     data: { url, newUrl },
   });
 };
+
+export const redirect = async (req: Request, res: Response) => {
+  const shortCode = req.params.shortCode as string;
+
+  const url = await urlService.redirectService(shortCode);
+
+  res.redirect(url.originalUrl);
+};

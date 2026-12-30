@@ -1,5 +1,6 @@
 import { Router } from "express";
 export const urlRouter = Router();
+export const redirectRouter = Router();
 import * as urlController from "./url.controller.js";
 import { optionalAuth } from "../../middleware/optionalAuth.js";
 import { requireAuth } from "../../middleware/requireAuth.js";
@@ -12,3 +13,5 @@ const guestLimit = rateLimit({
 });
 
 urlRouter.post("/shorten", optionalAuth, guestLimit, urlController.shortenUrl);
+
+redirectRouter.get("/:shortCode", urlController.redirect);

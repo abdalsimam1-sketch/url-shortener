@@ -94,7 +94,7 @@ paths:
 
   /api/v1/url/shorten:
     post:
-      tags: [URLS]
+      tags: [URL]
       summary: Shorten URL
       security:
         - {}
@@ -126,6 +126,25 @@ paths:
           description: Internal server error
         "429":
           description: Rate limit error
+
+  /{shortCode}:
+    get:
+      tags: [URL]
+      summary: Redirect to original url
+      parameters:
+        - name: shortCode
+          in: path
+          required: true
+          schema:
+            type: string
+
+      responses:
+        "302":
+          description: Redirects to the original URL
+        "404":
+          description: Short code not found
+        "500":
+          description: Internal server error
 
 components:
   securitySchemes:

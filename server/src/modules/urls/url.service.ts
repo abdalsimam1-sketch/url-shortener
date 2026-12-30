@@ -1,3 +1,4 @@
+import { NotFound } from "../../errors/errors.js";
 import { prisma } from "../../lib/prisma.js";
 import crypto from "crypto";
 
@@ -14,6 +15,23 @@ export const shortenUrlService = async (
       userId,
     },
   });
+
+  return url;
+};
+
+export const redirectService = async (shortCode: string) => {
+  const url = await prisma.url.findUnique({
+    where: {
+      shortCode,
+    },
+    select: {
+      originalUrl: true,
+    },
+  });
+
+  if (!url) {
+    throw new NotFound();
+  }
 
   return url;
 };
